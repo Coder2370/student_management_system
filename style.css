@@ -1,0 +1,17 @@
+/* Custom styles for the Student Management System */
+
+body {
+  padding-top: 4rem;
+}
+
+.navbar-brand {
+  font-weight: bold;
+}
+
+.table thead th {
+  white-space: nowrap;
+}
+
+.alert {
+  margin-top: 1rem;
+}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{% if action == 'edit' %}Edit Student{% else %}Add Student{% endif %}</h2>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        {{ form.first_name.label(class="form-label") }}
+        {{ form.first_name(class="form-control", placeholder="First name") }}
+        {% for error in form.first_name.errors %}
+          <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="col-md-6 mb-3">
+        {{ form.last_name.label(class="form-label") }}
+        {{ form.last_name(class="form-control", placeholder="Last name") }}
+        {% for error in form.last_name.errors %}
+          <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        {{ form.date_of_birth.label(class="form-label") }}
+        {{ form.date_of_birth(class="form-control", type="date") }}
+        {% for error in form.date_of_birth.errors %}
+          <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="col-md-6 mb-3">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-control", placeholder="Email") }}
+        {% for error in form.email.errors %}
+          <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        {{ form.course.label(class="form-label") }}
+        {{ form.course(class="form-control", placeholder="Course name") }}
+        {% for error in form.course.errors %}
+          <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="col-md-6 mb-3">
+        {{ form.enrollment_date.label(class="form-label") }}
+        {{ form.enrollment_date(class="form-control", type="date") }}
+        {% for error in form.enrollment_date.errors %}
+          <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="mb-3">
+      {{ form.notes.label(class="form-label") }}
+      {{ form.notes(class="form-control", rows="3", placeholder="Notes about the student (optional)") }}
+      {% for error in form.notes.errors %}
+        <div class="text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+    <button type="submit" class="btn btn-primary">{{ 'Update' if action == 'edit' else 'Create' }}</button>
+    <a href="{{ url_for('students.list_students') }}" class="btn btn-secondary">Cancel</a>
+  </form>
+{% endblock %}
